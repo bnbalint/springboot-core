@@ -1,0 +1,71 @@
+	<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.6</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
+	<groupId>org.bnbalint</groupId>
+	<artifactId>springboot-core</artifactId>
+	<!-- keep in sync w/ the spring version, but add 1, 2, etc for our internal builds -->
+	<version>3.5.6_0-SNAPSHOT</version> <!-- Every submodule will get this version-->
+
+
+	<packaging>pom</packaging>
+
+
+	<properties>
+		<!-- Everything inherits from bnbalint-bom, so properties are set there-->
+		<bnbalint.springboot-core.version>3.5.6_0-SNAPSHOT</bnbalint.springboot-core.version>
+	</properties>
+
+	<modules>
+		<module>config-poms</module>
+		<module>starters</module>
+    </modules>
+
+	<dependencyManagement>
+		<dependencies>
+
+			<!-- In this project -->
+			<dependency>
+				<groupId>org.bnbalint</groupId>
+				<artifactId>bnbalint-bom</artifactId>
+				<version>${bnbalint.springboot-core.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.bnbalint</groupId>
+				<artifactId>springboot-kotlin-lib-starter</artifactId>
+				<version>${bnbalint.springboot-core.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.bnbalint</groupId>
+				<artifactId>springboot-service-starter</artifactId>
+				<version>${bnbalint.reactor.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+
+	<repositories>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/bnbalint/packages</url>
+        </repository>
+    </repositories>
+
+
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/bnbalint/packages</url>
+        </repository>
+    </distributionManagement>
+
+</project>

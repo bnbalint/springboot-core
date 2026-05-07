@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.bnbalint</groupId>
+        <artifactId>bnbalint-bom</artifactId>
+        <version>3.5.6_0-SNAPSHOT</version>
+        <relativePath>../config-poms/bnbalint-bom/pom.xml</relativePath>
+    </parent>
+
+    <artifactId>starters</artifactId>
+    <description>starters used to standardize routine parts of setup</description>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>springboot-service-starter</module>
+    </modules>
+
+</project>

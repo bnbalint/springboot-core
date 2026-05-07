@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>config-poms</artifactId>
+        <groupId>org.bnbalint</groupId>
+        <version>3.5.6_0-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>bnbalint-bom</artifactId>
+    <description>Define versioning for all dependencies used in springboot services </description>
+    <packaging>pom</packaging>
+
+    <properties>
+        <!-- REMINDER: These are pulled from the parent. Do NOT override here unless NECESSARY -->
+        <bnbalint.reactor.version>3.5.6_0-SNAPSHOT</bnbalint.reactor.version>
+
+
+        <kotlin.version>1.9.22</kotlin.version> <!-- overrides 1.9.25 set by spring, the compiler plugin isn't super available yet-->
+        <java.version>17</java.version>
+
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.build.timestamp.format>yyyy-MM-dd HH:mm</maven.build.timestamp.format>
+        <timestamp>${maven.build.timestamp}</timestamp>
+
+
+        <springboot.version>3.5.6</springboot.version>
+        <jdbiv3.version>3.49.0</jdbiv3.version>
+        <slack-api.verison>1.29.2</slack-api.verison>
+        <asm.version>9.2</asm.version>
+        <scala.version>2.13.9</scala.version> <!-- previously 2.13.5, upgraded to fix CVE-->
+        <aws-java-sdk.version>2.32.2</aws-java-sdk.version>
+        <solr.version>9.9.0</solr.version> <!-- As of 2025-08, the server is on 9.4.0, but they appear to communicate fine -->
+
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+
+            <!-- -->
+            <!-- asm -->
+            <!-- -->
+            <dependency>
+                <groupId>org.ow2.asm</groupId>
+                <artifactId>asm</artifactId>
+                <version>${asm.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ow2.asm</groupId>
+                <artifactId>asm-tree</artifactId>
+                <version>${asm.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ow2.asm</groupId>
+                <artifactId>asm-commons</artifactId>
+                <version>${asm.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ow2.asm</groupId>
+                <artifactId>asm-analysis</artifactId>
+                <version>${asm.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ow2.asm</groupId>
+                <artifactId>asm-util</artifactId>
+                <version>${asm.version}</version>
+            </dependency>
+            <!-- end asm-->
+
+
+            <!-- -->
+            <!-- AWS -->
+            <!-- -->
+            <dependency>
+                <groupId>software.amazon.awssdk</groupId>
+                <artifactId>bom</artifactId>
+                <version>${aws-java-sdk.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>software.amazon.awssdk</groupId>
+                <artifactId>aws-sdk-java</artifactId>
+                <version>${aws-java-sdk.version}</version>
+            </dependency>
+            <!-- end AWS-->
+
+
+            <!-- -->
+            <!-- Commons -->
+            <!-- -->
+            <dependency>
+                <groupId>commons-fileupload</groupId>
+                <artifactId>commons-fileupload</artifactId>
+                <version>1.6.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-text</artifactId>
+                <version>1.13.0</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-validator</groupId>
+                <artifactId>commons-validator</artifactId>
+                <version>1.9.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>4.4</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>2.18.0</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-cli</groupId>
+                <artifactId>commons-cli</artifactId>
+                <version>1.9.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-csv</artifactId>
+                <version>1.14.0</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>1.11.0</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-logging</groupId>
+                <artifactId>commons-logging</artifactId>
+                <version>1.3.5</version>
+            </dependency>
+            <!-- end Commons -->
+
+
+            <!-- -->
+            <!-- Hibernate -->
+            <!-- -->
+            <dependency>
+                <groupId>io.hypersistence</groupId>
+                <artifactId>hypersistence-utils-hibernate-63</artifactId>
+                <version>3.11.0</version>
+            </dependency>
+            <!-- end Hibernate -->
+
+
+            <!-- -->
+            <!-- Jackson -->
+            <!-- -->
+            <!-- spring imports jackson-bom which gives us -->
+            <!-- jackson-datatype-jsr, jackson-module-kotlin, jackson-databind -->
+
+            <!-- end Jackson-->
+
+
+
+            <!-- -->
+            <!-- JDBI -->
+            <!-- -->
+            <dependency>
+                <groupId>org.jdbi</groupId>
+                <artifactId>jdbi3-bom</artifactId>
+                <type>pom</type>
+                <version>${jdbiv3.version}</version>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <!-- Used by JDBI for in clause binding -->
+                <groupId>org.antlr</groupId>
+                <artifactId>stringtemplate</artifactId>
+                <version>4.0.2</version>
+            </dependency>
+            <!-- end JDBI -->
+
+
+            <!-- -->
+            <!-- Kafka -->
+            <!-- -->
+            <!-- spring already includes everything we used to have here -->
+
+
+            <!-- end Kafka -->
+
+
+            <!-- -->
+            <!-- Kotlin -->
+            <!-- -->
+
+            <!-- spring imports kotlin-bom which gives us -->
+            <!-- kotlin-stdlib, kotlin-stdlib-jdk8, kotlin-test, etc -->
+            <dependency>
+                <!-- NOTE: this is the updated clikt package, but we aren't using it anywhere because it requires kotlin 2.1.0 -->
+                <groupId>com.github.ajalt.clikt</groupId>
+                <artifactId>clikt</artifactId>
+                <version>5.0.3</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.ajalt</groupId>
+                <artifactId>clikt</artifactId>
+                <version>2.8.0</version>
+            </dependency>
+            <dependency>
+                <!-- transitive issues between kotlin-stdlib and mockk-kotlinx-coroutines -->
+                <groupId>org.jetbrains</groupId>
+                <artifactId>annotations</artifactId>
+                <version>13.0</version>
+            </dependency>
+            <!-- end Kotlin -->
+
+
+            <!-- -->
+            <!-- Metrics -->
+            <!-- -->
+            <dependency>
+                <!-- provides @WithSpan -->
+                <groupId>io.opentelemetry.instrumentation</groupId>
+                <artifactId>opentelemetry-instrumentation-annotations</artifactId>
+                <version>2.18.1</version>
+            </dependency>
+            <!-- end Metrics -->
+
+
+            <!-- -->
+            <!-- Micrometer -->
+            <!-- -->
+
+            <!-- spring imports micrometer-bom which gives us -->
+            <!-- micrometer-core, micrometer-registry-statsd, etc -->
+
+            <!-- end Micrometer -->
+
+
+            <!-- -->
+            <!-- Redis -->
+            <!-- -->
+                <!-- spring already includes spring-boot-starter-data-redis -->
+
+            <!-- end Redis -->
+
+
+            <!-- -->
+            <!-- Scala -->
+            <!-- -->
+            <dependency>
+                <groupId>org.scala-lang</groupId>
+                <artifactId>scala-library</artifactId>
+                <version>${scala.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.scala-lang</groupId>
+                <artifactId>scala-compiler</artifactId>
+                <version>${scala.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.scalatest</groupId>
+                <artifactId>scalatest_2.13</artifactId>
+                <version>3.2.15</version>
+            </dependency>
+            <dependency>
+                <groupId>org.scala-lang.modules</groupId>
+                <artifactId>scala-parser-combinators_2.13</artifactId>
+                <version>2.2.0</version>
+            </dependency>
+            <!-- end Scala -->
+
+
+            <!-- -->
+            <!-- bnbalint -->
+            <!-- -->
+
+            <!-- end bnbalint -->
+
+
+            <!-- -->
+            <!-- Slack notifications -->
+            <!-- -->
+            <dependency>
+                <!--used to send feedback to slack -->
+                <groupId>com.slack.api</groupId>
+                <artifactId>slack-api-client</artifactId>
+                <version>${slack-api.verison}</version>
+            </dependency>
+            <dependency>
+                <!-- Adds functionality to the slack api for kotlin blocks-->
+                <groupId>com.slack.api</groupId>
+                <artifactId>slack-api-model-kotlin-extension</artifactId>
+                <version>${slack-api.verison}</version>
+            </dependency>
+            <!-- end Slack notifications -->
+
+
+            <!-- -->
+            <!-- Solr -->
+            <!-- -->
+            <dependency>
+                <groupId>org.apache.solr</groupId>
+                <artifactId>solr-solrj</artifactId>
+                <version>${solr.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.solr</groupId>
+                <artifactId>solr-core</artifactId>
+                <version>${solr.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.solr</groupId>
+                <artifactId>solr-analysis-extras</artifactId>
+                <version>${solr.version}</version>
+            </dependency>
+            <!-- end Solr -->
+
+
+
+            <!-- -->
+            <!-- Spring -->
+            <!-- -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-devtools</artifactId>
+                <scope>runtime</scope>
+                <optional>true</optional>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.data</groupId>
+                <artifactId>spring-data-commons</artifactId>
+                <version>${springboot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.data</groupId>
+                <artifactId>spring-data-jpa</artifactId>
+                <version>${springboot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-mail</artifactId>
+                <version>${springboot.version}</version>
+            </dependency>
+            <!-- end Spring -->
+
+
+            <!-- -->
+            <!-- Spring Cloud -->
+            <!-- -->
+            <dependency>
+                <!-- This sets versions for spring-cloud libraries -->
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>2025.0.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- end Spring Cloud -->
+
+
+            <!-- -->
+            <!-- Spring Cloud AWS -->
+            <!-- -->
+            <dependency>
+                <groupId>io.awspring.cloud</groupId>
+                <artifactId>spring-cloud-aws-dependencies</artifactId>
+                <version>3.4.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- end Spring Cloud AWS -->
+
+
+            <!-- -->
+            <!-- Swagger -->
+            <!-- -->
+            <dependency>
+                <groupId>com.wordnik</groupId>
+                <artifactId>swagger-annotations</artifactId>
+                <version>1.3.1</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mangofactory</groupId>
+                <artifactId>swagger-springmvc</artifactId>
+                <version>1.0.2</version>
+            </dependency>
+            <!-- end Swagger -->
+
+
+            <!-- -->
+            <!-- Undertow -->
+            <!-- -->
+            <!-- spring already includes everything we used to have here -->
+
+            <!-- end Undertow -->
+
+
+            <!-- -->
+            <!-- Zookeeper -->
+            <!-- -->
+            <dependency>
+                <groupId>org.apache.zookeeper</groupId>
+                <artifactId>zookeeper</artifactId>
+                <version>3.9.3</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.integration</groupId>
+                <artifactId>spring-integration-zookeeper</artifactId>
+                <version>5.5.16</version>
+            </dependency>
+            <!-- end Zookeeper -->
+
+
+
+            <!-- -->
+            <!-- Others -->
+            <!-- -->
+            <dependency>
+                <groupId>com.mikesamuel</groupId>
+                <artifactId>json-sanitizer</artifactId>
+                <version>1.2.3</version>
+            </dependency>
+            <dependency>
+                <groupId>org.javassist</groupId>
+                <artifactId>javassist</artifactId>
+                <version>3.30.2-GA</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>32.0.1-jre</version>
+            </dependency>
+            <dependency>
+                <groupId>org.reflections</groupId>
+                <artifactId>reflections</artifactId>
+                <version>0.9.12</version>
+            </dependency>
+            <dependency>
+                <groupId>com.esotericsoftware</groupId>
+                <artifactId>kryo</artifactId>
+                <version>5.5.0</version>
+            </dependency>
+            <dependency>
+                <!-- used by core, this is the last version published -->
+                <groupId>com.twelvemonkeys.imageio</groupId>
+                <artifactId>imageio-ico</artifactId>
+                <version>3.0.2</version>
+            </dependency>
+            <dependency>
+                <groupId>org.wildfly.common</groupId>
+                <artifactId>wildfly-common</artifactId>
+                <version>1.2.0.Final</version>
+            </dependency>
+            <dependency>
+                <groupId>org.checkerframework</groupId>
+                <artifactId>checker-qual</artifactId>
+                <version>3.49.2</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.errorprone</groupId>
+                <artifactId>error_prone_annotations</artifactId>
+                <version>2.37.0</version>
+            </dependency>
+            <dependency>
+                <!-- this is to address convergence issues within spring-security-oauth2-authorization-server -->
+                <groupId>com.nimbusds</groupId>
+                <artifactId>nimbus-jose-jwt</artifactId>
+                <version>10.3.1</version>
+            </dependency>
+            <dependency>
+                <!-- This is used to create the XSS filter -->
+                <groupId>org.owasp.encoder</groupId>
+                <artifactId>encoder</artifactId>
+                <version>1.3.1</version>
+            </dependency>
+            <dependency>
+                <!-- this is transitive from spring-data-jpa and jdbi3 -->
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr4-runtime</artifactId>
+                <version>4.13.0</version>
+            </dependency>
+            <dependency>
+                <!-- This is transitive from spring-cloud-config-server, bumped to address CVE -->
+                <groupId>org.eclipse.jgit</groupId>
+                <artifactId>org.eclipse.jgit</artifactId> <!-- TODO: Does this need removed/updated? -->
+                <version>7.3.0.202506031305-r</version>
+            </dependency>
+            <dependency>
+                <!-- This is transitive from a few things -->
+                <groupId>com.squareup.okio</groupId>
+                <artifactId>okio-jvm</artifactId>
+                <version>3.4.0</version>
+            </dependency>
+            <dependency>
+                <!-- used by CLI -->
+                <groupId>io.github.microutils</groupId>
+                <artifactId>kotlin-logging</artifactId>
+                <version>1.6.20</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jetbrains.kotlinx</groupId>
+                <artifactId>kotlinx-coroutines-android</artifactId>
+                <version>1.0.1</version>
+            </dependency>
+            <dependency>
+                <groupId>org.bnbalint</groupId>
+                <artifactId>kotlin-pgpass</artifactId>
+                <version>1.1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.kittinunf.fuel</groupId>
+                <artifactId>fuel</artifactId>
+                <version>2.3.0</version>
+            </dependency>
+            <!-- end Others-->
+
+
+            <!-- -->
+            <!-- TESTING -->
+            <!-- -->
+            <dependency>
+                <groupId>org.mockito.kotlin</groupId>
+                <artifactId>mockito-kotlin</artifactId>
+                <version>5.4.0</version>
+            </dependency>
+            <dependency>
+                <groupId>io.mockk</groupId>
+                <artifactId>mockk-jvm</artifactId>
+                <version>1.14.4</version>
+            </dependency>
+            <dependency>
+                <groupId>org.bnbalint</groupId>
+                <artifactId>scaladbtest</artifactId>
+                <version>1.0.9</version>
+            </dependency>
+            <dependency>
+                <groupId>org.scalatest</groupId>
+                <artifactId>scalatest_2.12</artifactId>
+                <version>3.2.14</version>
+                <optional>true</optional>
+            </dependency>
+            <dependency>
+                <groupId>com.jayway.jsonpath</groupId>
+                <artifactId>json-path-assert</artifactId>
+                <version>2.9.0</version>
+            </dependency>
+            <!-- end Testing -->
+
+        </dependencies>
+    </dependencyManagement>
+
+    <repositories>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/bnbalint/packages</url>
+        </repository>
+    </repositories>
+    <pluginRepositories>
+        <pluginRepository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/bnbalint/packages</url>
+        </pluginRepository>
+    </pluginRepositories>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/bnbalint/packages</url>
+        </snapshotRepository>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/bnbalint/packages</url>
+        </repository>
+    </distributionManagement>
+
+</project>

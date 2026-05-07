@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.bnbalint</groupId>
+        <artifactId>springboot-kotlin-lib-starter</artifactId>
+        <version>3.5.6_0-SNAPSHOT</version>
+        <relativePath>../../config-poms/springboot-kotlin-lib-starter/pom.xml</relativePath>
+    </parent>
+
+    <artifactId>springboot-cli-starter</artifactId>
+    <packaging>pom</packaging>
+    <description>Starter for cli projects</description>
+
+    <properties>
+        <!-- REMINDER: These are pulled from the parent. Do NOT override here unless NECESSARY -->
+    </properties>
+
+    <dependencies>
+        <!-- REMINDER: Every service will get these -->
+
+        <dependency>
+            <groupId>com.github.ajalt</groupId>
+            <artifactId>clikt</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.microutils</groupId>
+            <artifactId>kotlin-logging</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <!-- repositories & distribution management are controlled by bnbalint-bom -->
+
+    <build>
+        <!-- The majority of the build block is inherited from springboot-kotlin-lib-starter-->
+
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>application.yml</include>
+                    <include>bootstrap.yml</include>
+                    <include>logback.xml</include>
+                    <include>templates/*.ftl</include>
+                    <include>public/**/*</include>
+                    <include>start.sh</include>
+                    <include>banner.txt</include>
+                    <include>Dockerfile</include>
+                    <include>static/favicon.ico</include>
+                </includes>
+            </resource>
+        </resources>
+        <testResources>
+            <testResource>
+                <directory>src/test/resources</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>**/*</include>
+                </includes>
+            </testResource>
+        </testResources>
+        <plugins>
+            <plugin>
+                <!-- builds the shaded jar-->
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <!-- puts git info into the jar -->
+                <groupId>io.github.git-commit-id</groupId>
+                <artifactId>git-commit-id-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
